@@ -1,154 +1,84 @@
+<div align="center">
+
+<img src="apps/desktop/assets/icon.svg" width="120" alt="MyLike Logo" />
+
 # MyLike
 
-把抖音「喜欢」视频列表**完整保存到本地**，随时筛选、搜索、洗牌播放——不依赖抖音 App，几万条内容也能流畅浏览。
+**把喜欢，再喜欢一遍。**
 
-> 仅用于整理你自己的喜欢列表，仅供个人使用。本应用与抖音 / 字节跳动无任何关联。
+一个回看抖音喜欢与收藏的 Windows 桌面应用。
 
----
+[![Release](https://img.shields.io/github/v/release/Hannah2227/douyin-favorite-MyLike?style=flat-square&color=ff5c8a)](https://github.com/Hannah2227/douyin-favorite-MyLike/releases/latest)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-5865f2?style=flat-square)](https://github.com/Hannah2227/douyin-favorite-MyLike/releases/latest)
+[![Build](https://github.com/Hannah2227/douyin-favorite-MyLike/actions/workflows/desktop.yml/badge.svg?branch=main)](https://github.com/Hannah2227/douyin-favorite-MyLike/actions/workflows/desktop.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6bb99b?style=flat-square)](LICENSE)
 
-## 界面截图
+[![Stars](https://img.shields.io/github/stars/Hannah2227/douyin-favorite-MyLike?style=flat-square&logo=github&label=Stars&color=f5c451)](https://github.com/Hannah2227/douyin-favorite-MyLike/stargazers)
+[![Forks](https://img.shields.io/github/forks/Hannah2227/douyin-favorite-MyLike?style=flat-square&label=Forks&color=8ba6fa)](https://github.com/Hannah2227/douyin-favorite-MyLike/forks)
+[![Downloads](https://img.shields.io/github/downloads/Hannah2227/douyin-favorite-MyLike/total?style=flat-square&label=Downloads&color=ff5c8a)](https://github.com/Hannah2227/douyin-favorite-MyLike/releases)
 
-![主界面](main.png)
+[下载应用](https://github.com/Hannah2227/douyin-favorite-MyLike/releases/latest) · [功能特性](#功能特性) · [界面预览](#界面预览) · [反馈问题](https://github.com/Hannah2227/douyin-favorite-MyLike/issues)
 
-> 截图展示了 MyLike 主界面：分类侧栏、数据仪表盘、年份/月份筛选、洗牌播放入口与视频卡片网格。
+</div>
 
----
+## 界面预览
 
-## 快速上手
+| 喜欢的内容 | 仪表盘 |
+| :---: | :---: |
+| <a href="assets/readme/likes-preview.png"><img src="assets/readme/likes-preview.png" alt="喜欢的内容" width="420"></a> | <a href="assets/readme/dashboard-preview.png"><img src="assets/readme/dashboard-preview.png" alt="仪表盘" width="420"></a> |
 
-1. **登录**：点右上角「登录」→ 在弹出的窗口完成抖音登录（支持扫码）→ 成功自动关窗
-2. **采集**：点「❤ 采集」抓取完整喜欢列表，顶部进度条实时显示进度；预检接口状态需几秒到几十秒，属正常
-3. **播放**：点任意卡片从该条顺序播放；或点「洗牌播放」随机播放当前筛选结果
+## 下载
 
-> **注意**：点赞上万的账号几乎必定触发接口限流，请等待一会儿后再采集，在弹窗里完成滑块验证后即可恢复正常。
->
-> 采集完成后列表不会自动刷新，点左侧红色「刷新」按钮加载最新数据。
+**[下载最新版 · Windows x64](https://github.com/Hannah2227/douyin-favorite-MyLike/releases/latest)**
 
----
+在发布页下载 `*-win-x64-setup.exe`，可选择应用目录。
 
-## 下载安装
+macOS（社区版本）：请前往[贡献者维护的仓库](https://github.com/billybobz-design/douyin-favorite-MyLike)下载，相关问题请在该仓库反馈。
 
-1. 到 **[Releases](../../releases)** 页面下载最新版 **`MyLike.exe`**（推荐，直接下载，无需解压）
-2. 放到任意目录（建议固定文件夹，如 `D:\MyLike`），双击运行——**无需安装 .NET、无需安装环境**
-
-> 浏览器 / 下载工具拦截 exe 时，可改下 `MyLike-win-x64.zip`（内容就是同一个 exe）。
-
-### Windows SmartScreen 提示怎么办
-
-应用未购买代码签名证书，Windows 首次运行未签名程序会弹出「Windows 已保护你的电脑」，属正常现象：
-
-1. 点击 **「更多信息」**
-2. 点击 **「仍要运行」**
-3. 之后正常使用（每台电脑只需操作一次）
-
-> 应用不含恶意代码，源码完全开源可自行审查；要求 Windows 10/11，系统需有 WebView2 Runtime（一般随 Edge 自带，缺失时应用内会给出下载指引）。
-
----
-
-## 数据与隐私
-
-- **全部数据在本机** `%LOCALAPPDATA%\DouyinShuffle\`：
-  - `Data\default\items.dylist` 播放列表（仅元数据）
-  - `Data\default\state.json` 增量进度 / 账号标识
-  - `Profiles\` WebView2 用户目录（登录态）
-  - `init.log` 运行日志
-- **播放链接不落盘**：链接有时效，播放时实时获取，本地不保存任何播放地址
-- **不上传任何服务器**：数据与登录信息全部留在本机
-- **备份迁移**：重装 / 换机前用「导出」生成 `.dylist`，新环境「导入」恢复
-
----
 
 ## 功能特性
 
-### 采集
+- **喜欢与收藏**：增量采集、断点续采、收藏夹同步与按夹浏览；播放中收藏、多选加入收藏夹及新建收藏夹。
+- **同步整理**：单条或批量取消抖音点赞、收藏，平台确认后同步更新本地记录；批量选择支持反选，播放页取消单条点赞可选择下次不再提示。
+- **随手找到**：标题 / 作者搜索，类型与年月筛选，每页 100 条，可输入页码后回车跳转。喜欢列表可按作品发布时间或抖音点赞先后排序。
+- **沉浸回看**：点播、按年月随机播放、断点续播、视频 / 图集 / 实况原声混音、倍速、全屏、清屏、播放列表与自定义快捷键。播放时可复制抖音作品链接，也会复用作品详情更新封面链接。
+- **应用内评论**：边播放边浏览评论，滚动到底部会自动加载主评论，也可展开楼中楼，沿用应用内的抖音登录会话。
+- **边采边看**：后台采集或取消点赞、收藏时继续播放，任务进度和异常集中管理，统一核验登录、喜欢与收藏状态。
+- **本地管理**：多账号隔离、账号改名与删除、批量整理与关键操作自动备份。
+- **按你的习惯**：深浅主题、界面缩放、窗口记忆、播放偏好与内容仪表盘，按年份和作者查看收录数量。
 
-- 一键抓取完整「喜欢」列表（标题 / 作者 / 发布时间 / 封面 / 类型）
-- 增量采集：再次采集只补新内容，自动去重，翻到断点即停
-- 断点续采：中途失败 / 限流 / 手动停止后，从上次进度继续，不遗漏不重复
-- 风控自愈：接口被限自动暂停并提示，稍后重新点采集时弹出滑块验证，完成后自动断点续采
+## 快速上手
 
-### 播放
+1. **添加账号并登录**：在应用打开的抖音窗口中完成扫码登录，身份核验成功后窗口自动收起。
+2. **收录内容**：喜欢与收藏统一使用“更新顶部、向下采集、停止”，用于获取新内容、继续历史采集或保存进度停止。收藏的「更新顶部」也会更新各收藏夹。
+3. **开始回看**：直接点播，或在当前范围内随机播放。弹窗支持指定作品发布的起止年月，点击「全部时间」可重置为完整范围。清屏时按 Esc 或清屏快捷键退出，默认 H，可在设置修改。
 
-- 洗牌播放：随机播放当前筛选范围；点卡片可从该条开始顺序播放
-- 图集支持：图文帖自动轮播、进度条预览跳选、背景音乐播放
-- 实时取链：每次播放向抖音获取最新直链，链接永久有效不落盘
-- 取链自愈：取链失败自动刷新页面状态并重试；接口确实受限时明确提示稍后
-- 原页看评论：一键跳转抖音原视频页，关闭后从记忆进度续播
+任务受阻时，到“任务”点击“核验状态”，查看绿色正常、黄色不明确或红色异常及对应建议。需要登录或验证时会打开抖音窗口，完成后自动收起；收藏采集因页面异常中断时，可从原断点核验并尝试续采。更多操作见应用内的「常见问题」。
 
-### 数据管理
+首次使用 MyLike 时，数据默认存放在安装目录旁边。例如安装到 `D:\Apps\MyLike`，数据在 `D:\Apps\MyLike 数据`。从 Electron 便携版升级则沿用 `%APPDATA%\MyLikeElectron`。在「设置 → 数据与存储」可更改目录，数据库、备份和登录态会随之迁移。卸载保留数据。历史便携版仍只识别原数据目录，改盘后请使用安装版打开迁移后的内容。
 
-- 多维筛选：全部 / 视频 / 图集分类 + 年份 + 月份 + 标题作者搜索
-- 手动刷新：采集 / 导入后点左侧「刷新」按钮手动加载最新列表
-- 勾选批量删除；`.dylist` 导入 / 导出备份，换电脑零成本迁移
+本地删除与远端取消点赞、收藏是不同操作，远端取消前默认要求确认；播放页取消单条点赞可选择下次不再提示，并可在设置中恢复。批量取消及取消收藏仍需确认。取消收藏会移除全部收藏夹关联，喜欢记录保留。
 
-### 批量取消点赞
+## 开发
 
-- 选择模式下勾选多个作品，点「取消点赞」逐个在抖音侧取消；原「删除」仅删本地记录，行为不变
-- 复用现有 WebView2 登录态，不保存或上传 Cookie
-- 实时进度条，可随时停止；成功一条即时保存，中断后重跑只处理剩余
-- 自动节流：正常时较快，遇异常自动放慢；触发风控自动暂停，完成滑块验证后即可续跑
-- 与采集 / 播放互斥运行，互不干扰
-- 感谢社区贡献者 @pppoit 提供初始实现
-- 抖音网页接口可能随平台更新变化，功能失效时需要适配
+使用 Electron + TypeScript + React + SQLite。需要 Node.js 24.12+、pnpm 11.22。
 
----
-
-## 技术架构
-
-- **宿主**：WPF（.NET 10）+ WebView2，界面与播放器均为本地网页（嵌入程序集，随 exe 发布）
-- **核心机制「浏览器即签名器」**：所有抖音接口请求都在一个屏幕外的隐藏抖音页中执行，由页面自身签名层自动补齐参数——应用不做任何逆向，抖音改版容错率高
-- **统一风控状态机**：接口失败 / 挂起 / 滑块验证 / 恢复由单一状态机管理（Normal → RiskHeld → Verifying），各场景统一上报与恢复，杜绝散落逻辑
-- **统一响应分类器**：所有脚本用同一套分类判定「有效 JSON / 验证页 / 黑洞 / 假数据」，杜绝漏判
-- **风控应对**：接口三态探测（正常 / 验证页 / 待重试），分接口判断（收藏接口被限时 profile 接口仍可能正常），验证通过后自动断点续采
-- 采集 / 播放 / 存储 / 日志分层解耦，单文件发布（自包含，免装运行时）
-
----
-
-## 项目结构
-
-```
-src/DouyinShuffle.Win/
-├─ App.xaml.cs / AppLog.cs         应用入口（异常兜底）/ 统一日志
-├─ MainWindow.xaml.cs              UI 宿主：WebView2 编排、命令泵、窗口控制
-├─ CollectOrchestrator.cs          采集编排：探测 → 预检 → 翻页 → 风控 → 断点续采
-├─ Capture/
-│  ├─ RiskStateMachine.cs          风控统一状态机（挂起 / 验证 / 恢复）
-│  ├─ AwemeItem.cs                 数据模型（链接字段 [JsonIgnore]）
-│  ├─ AwemeParser.cs               响应解析
-│  ├─ LikeCollector.cs             采集执行 + 消息泵 + 增量去重 + 实时取链
-│  ├─ DouyinProbe.cs               接口探针（self / favorite / detail 三态判定）
-│  ├─ ScriptLoader.cs              嵌入 JS 加载器（自动注入共享分类器）
-│  └─ Scripts/                     采集 / 探测 / 取链脚本 + 统一分类器 classify.js
-├─ Player/                         播放层
-│  ├─ PlaybackController.cs        队列 / 取链 / 预取 / 失效跳过
-│  └─ LinkProber.cs                直链有效性探测
-├─ Storage/                        存储层
-│  ├─ LikeListStore.cs             播放列表与同步状态（原子写）
-│  └─ AtomicFile.cs                原子写入（tmp + Replace）
-├─ Export/Exporter.cs              .dylist 导入 / 导出
-└─ WebUi/                          本地前端（嵌入资源，运行时提取）
+```powershell
+cd apps/desktop
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
----
-
-## 常见问题
-
-- **采集数量比抖音显示的喜欢数少？** 正常：已下架 / 删除 / 私密的内容接口不再返回，少几千到几万条为正常现象。
-- **采集太慢 / 采不动？** 多为平台限流。采集会自动暂停并提示，等一会儿再点「采集」，预检通过后会弹出滑块验证，完成后自动续采。
-- **点采集后「正在检查接口状态…」要等多久？** 正常几秒；接口受限时可能需要几十秒，属正常流程。
-- **视频黑屏无画面？** 多为 H.265 编码且系统缺 HEVC 解码，会自动尝试备用链接；也可给 Win10 装「HEVC 视频扩展」。
-- **取链失败？** 应用会自动刷新页面状态重试；接口确实受限时会提示稍后重试。
-- **支持收藏夹吗？** 当前版本仅支持「喜欢」列表。
-
----
+`pnpm test` 运行单元测试，`pnpm test:e2e` 运行桌面集成测试，`pnpm package:win` 生成 Windows 发行包。旧版源码、测试和构建流程统一保存在 [`legacy/`](legacy/)。
 
 ## 免责声明
 
-- 本项目仅供**个人学习与本地数据整理**使用，请勿用于任何商业用途或违反平台服务条款的场景
-- 应用与抖音 / 字节跳动**无任何关联**，不为其产品背书
-- 采集行为需遵守抖音的用户协议与相关法律法规；采集数据为**用户本人的账号内容**，请自行承担合规责任
-- 项目作者不对因使用本应用产生的任何账号封禁、数据丢失等问题负责
+- 本项目用于个人学习与账号内容整理，与抖音 / 字节跳动无关联，未经其授权或背书。
+- 请仅访问和整理本人账号或已获授权的数据，遵守适用法律法规、平台服务条款及内容权利人的合法权益。请勿用于未经授权的采集、侵权传播或其他滥用行为。
+- 视频、图片、音乐等内容的权利归原权利人所有；本地收录不代表获得转载、传播或其他使用授权。
+- 平台接口、访问限制或内容状态变化可能导致功能不可用、采集不完整。请自行备份重要数据，并在批量取消点赞等操作前确认账号和范围。
+- 软件按现状提供，不保证持续可用或适用于特定用途。在适用法律允许的范围内，作者不承担因使用本软件产生的账号限制、数据丢失等损失责任；具体以 [MIT License](LICENSE) 的担保与责任条款为准。
 
-## License
+## 许可证
 
-[MIT](LICENSE) — 仅供个人使用；请遵守所使用平台的服务条款。
+本项目采用 [MIT License](LICENSE)，第三方组件保留各自的版权和许可证，相关声明随发行包提供。

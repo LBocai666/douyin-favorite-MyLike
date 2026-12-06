@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyLike</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-name">MyLike</div>
+    </div>
+    <div class="top-search">
+      <input id="search" type="text" placeholder="搜索标题 / 作者" />
+      <button class="top-btn primary" id="btn-search" title="执行搜索">搜索</button>
+    </div>
+    <div class="top-actions">
+      <button class="top-btn" id="btn-theme" title="切换深色/浅色">🌙</button>
+      <button class="top-btn primary" id="btn-tutorial" title="查看使用教程">使用教程</button>
+      <button class="top-btn faq" id="btn-faq" title="查看常见问题">常见问题</button>
+    </div>
+    <div class="win-controls">
+      <button class="wc-btn" id="win-min" title="最小化">&#8722;</button>
+      <button class="wc-btn" id="win-max" title="最大化 / 还原">&#9634;</button>
+      <button class="wc-btn wc-close" id="win-close" title="关闭">&#10005;</button>
+    </div>
+  </header>
+  <div class="body">
+    <nav class="sidenav">
+      <div class="side-item active" id="nav-all">
+        <span class="side-icon">&#9650;</span>
+        <span class="side-label">全部</span>
+        <span class="side-count" id="nav-all-count">0</span>
+      </div>
+      <div class="side-item" id="nav-gallery">
+        <span class="side-icon">&#128247;</span>
+        <span class="side-label">图集</span>
+        <span class="side-count" id="nav-gallery-count">0</span>
+      </div>
+      <div class="side-item" id="nav-video">
+        <span class="side-icon">&#127916;</span>
+        <span class="side-label">视频</span>
+        <span class="side-count" id="nav-video-count">0</span>
+      </div>
+      <div class="side-item" id="btn-refresh-list" title="手动刷新列表(采集/导入等操作后点击)">
+        <span class="side-label">刷新</span>
+      </div>
+      <!-- 账号入口(点击弹账号面板:切换/新增/重命名;未登录时等同登录入口) -->
+      <div class="account-entry" id="account-entry" title="账号">
+        <img class="account-avatar hidden" id="account-avatar" referrerpolicy="no-referrer" onerror="this.classList.add('broken')" />
+        <span class="account-avatar account-avatar-ph hidden" id="account-avatar-ph">&#128100;</span>
+        <span class="account-name" id="account-name">未登录</span>
+      </div>
+    </nav>
+    <main class="content">
+      <!-- 采集进度条 -->
+      <section class="collect-bar hidden" id="collect-bar">
+        <div class="collect-main">
+          <div class="collect-info">
+            <span class="spinner"></span>
+            <span id="collect-text">采集中…</span>
+          </div>
+          <button class="mini-btn" id="btn-stop-collect">停止</button>
+        </div>
+        <div class="collect-note">提示:最终采集数量可能与抖音显示的不一致(大量内容可能下架、删除),少几千到几万条为正常现象</div>
+      </section>
+      <section class="dashboard">
+        <!-- 继续上次播放提示条(有手动退出快照时显示) -->
+        <div class="resume-bar hidden" id="resume-bar">
+          <span class="resume-icon">&#9654;</span>
+          <span class="resume-text" id="resume-text"></span>
+          <button class="mini-btn primary" id="btn-resume-continue">继续播放</button>
+          <button class="mini-btn" id="btn-resume-new">重新洗牌</button>
+          <button class="mini-btn" id="btn-resume-dismiss" title="忽略">&#10005;</button>
+        </div>
+        <div class="dash-card">
+          <div class="dash-left">
+            <div class="dash-label">MY LIKES</div>
+            <div class="dash-title">已采集 <b id="stat-total">0</b> 条</div>
+            <div class="dash-sub" id="dash-sub">可洗牌播放或点击卡片播放。</div>
+          </div>
+          <button class="collect-btn" id="btn-collect" title="直连快采喜欢列表">
+            <span class="heart">&#10084;</span>采集
+          </button>
+        </div>
+        <div class="dash-stats">
+          <div class="stat-box"><div class="s-v" id="stat-videos">0</div><div class="s-l">视频</div></div>
+          <div class="stat-box"><div class="s-v" id="stat-gallery">0</div><div class="s-l">图集</div></div>
+          <div class="stat-box"><div class="s-v" id="stat-disk">0</div><div class="s-l">占用 (MB)</div></div>
+          <div class="stat-box"><div class="s-v" id="stat-years">0</div><div class="s-l">年份</div></div>
+        </div>
+      </section>
+      <section class="list-toolbar">
+        <div class="filters">
+          <select id="year-filter"><option value="">全部年份</option></select>
+          <select id="month-filter"><option value="">全部月份</option></select>
+          <button class="top-btn primary" id="btn-shuffle" title="按当前筛选条件洗牌播放">洗牌播放</button>
+          <label class="auto-next-toggle" id="auto-next-label" title="一条播放结束后自动播放下一条(默认关;播放中可按 A 或点播放页 🔁 切换)">
+            <input type="checkbox" id="auto-next" />
+            <span>自动连播</span>
+          </label>
+        </div>
+        <div class="toolbar-actions">
+          <button class="mini-btn" id="btn-select" title="进入选择模式">选择</button>
+          <span class="select-group hidden" id="select-group">
+            <button class="mini-btn" id="btn-select-all">全选</button>
+            <button class="mini-btn" id="btn-unselect">取消</button>
+            <button class="mini-btn danger" id="btn-delete" title="只删除本地记录">删除</button>
+            <button class="mini-btn" id="btn-unlike" title="取消选中内容在抖音上的点赞">取消点赞</button>
+          </span>
+          <button class="mini-btn" id="btn-export">导出</button>
+          <button class="mini-btn" id="btn-import">导入</button>
+          <span class="page-info" id="list-info">共 0 条</span>
+        </div>
+      </section>
+      <section class="list-grid" id="list-grid"></section>
+      <div class="load-more hidden" id="load-more">下拉加载更多…</div>
+    </main>
+  </div>
+</div>
+<div class="playing-bar hidden" id="playing-bar">
+  <span id="playing-text"></span>
+  <button class="mini-btn" id="btn-stop">停止</button>
+</div>
+<div class="playing-bar hidden" id="unlike-bar">
+  <span id="unlike-text"></span>
+  <button class="mini-btn" id="btn-unlike-stop">停止</button>
+</div>
+<div class="toast" id="toast"></div>
+<!-- 通用确认弹窗(原生 confirm 无法带勾选框;用于>50批量取消的"不再询问"等场景) -->
+<div class="modal-mask hidden" id="confirm-modal">
+  <div class="modal-box" style="width:min(480px,90vw)">
+    <div class="modal-head">
+      <span class="modal-title" id="cf-title">请确认</span>
+      <button class="modal-close" id="cf-close" title="关闭(Esc)">&#10005;</button>
+    </div>
+    <div class="modal-body" id="cf-body" style="white-space:pre-line;padding-bottom:6px"></div>
+    <div style="padding:0 22px 18px;display:flex;flex-direction:column;gap:14px">
+      <label id="cf-skip-wrap" style="display:none;align-items:center;gap:8px;font-size:13px;cursor:pointer;color:var(--text-dim)">
+        <input type="checkbox" id="cf-skip" style="accent-color:var(--accent)" />
+        <span id="cf-skip-text"></span>
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button class="mini-btn" id="cf-cancel">取消</button>
+        <button class="mini-btn danger" id="cf-ok">确定</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 帮助弹窗(使用教程 / 常见问题) -->
+<div class="modal-mask hidden" id="help-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title" id="help-title">帮助</span>
+      <button class="modal-close" id="help-close" title="关闭(Esc)">&#10005;</button>
+    </div>
+    <div class="modal-body" id="help-body"></div>
+  </div>
+</div>
+<!-- 账号面板(多账号切换/新增/重命名) -->
+<div class="modal-mask hidden" id="account-modal">
+  <div class="modal-box" style="width:min(420px,90vw)">
+    <div class="modal-head">
+      <span class="modal-title">账号</span>
+      <button class="modal-close" id="account-modal-close" title="关闭(Esc)">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div id="account-list"></div>
+      <div class="account-actions">
+        <button class="ub-btn primary" id="btn-add-account" style="flex:1">＋ 添加账号</button>
+      </div>
+      <div class="account-tip">每个账号独立保存喜欢的列表与采集进度;切换约需几秒。</div>
+    </div>
+  </div>
+</div>
+<script src="ui.js"></script>
+</body>
+</html>
